@@ -1,0 +1,49 @@
+[package]
+name = "kutility"
+version = "0.1.0"
+edition = "2024"
+authors = ["Game Hacking Dojo", "Ken Masters"]
+description = "Reusable helper functions for GTK4 desktop applications"
+license = "GPL-3.0"
+repository = "https://git.gamehackingdojo.com/KenMasters/kutility"
+
+[features]
+default = []
+gtk = ["dep:gtk4", "dep:webbrowser", "dep:crossbeam", "dep:gdk4-win32", "dep:windows"]
+fs = ["dep:walkdir"]
+update = ["dep:reqwest", "dep:serde_json"]
+consts = []
+misc = ["dep:libc", "consts"]
+threads = ["dep:crossbeam"]
+bytes = []
+colour = []
+fonts = ["dep:zstd", "dep:tar", "gtk"]
+all = ["gtk", "fs", "update", "consts", "misc", "threads", "bytes", "colour", "fonts"]
+
+[dependencies]
+gtk4 = { version = "*", features = ["v4_22"], optional = true }
+webbrowser = { version = "*", optional = true }
+walkdir = { version = "*", optional = true }
+serde_json = { version = "*", optional = true }
+reqwest = { version = "*", features = ["blocking", "json"], optional = true }
+crossbeam = { version = "*", optional = true }
+zstd = { version = "0.13", optional = true }
+tar = { version = "0.4", optional = true }
+
+########################
+# Linux
+########################
+
+libc = { version = "*", optional = true }
+
+########################
+# Windows
+########################
+[target.'cfg(windows)'.dependencies]
+gdk4-win32 = { version = "*", optional = true }
+windows = { version = "*", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_System_Threading",
+  "Win32_UI_WindowsAndMessaging",
+], optional = true }
