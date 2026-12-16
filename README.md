@@ -1,5 +1,11 @@
 # kutility
 
+> **Status: active — library, no releases.**
+>
+> kutility is a Rust library consumed from source by other Game Hacking Dojo
+> projects. There are no releases, no binaries to download, and it is not
+> published on crates.io.
+
 Reusable helper functions for Rust applications, with first-class support for
 GTK4 desktop apps.
 
@@ -20,6 +26,9 @@ using it: paths, names, sizes, colours and labels are always arguments.
 - [License](#license)
 
 ## Install
+
+kutility is used as a source dependency (sibling working tree or git
+dependency), not as a released crate:
 
 ```toml
 [dependencies]
@@ -283,12 +292,14 @@ chosen by the target the binary is built for.
 
 ## Consumers
 
-- **Muramasa** — debugger and memory manipulator (`all`).
+kutility is a shared dependency across GHD projects (no releases of its own):
+
+- **[Muramasa](https://github.com/GameHackingDojo/muramasa)** — GTK4 reverse-engineering/debugging workbench; depends on kutility (`all`).
+- **[black_box](https://github.com/GameHackingDojo/black_box)** — reverse-engineering library used by Muramasa; depends on kutility (`consts` only).
 - **ShinKrypt** — encryption tool (`all`).
 - **Kownloader** — download manager (`gtk`, `fs`, `misc`, `threads`, `update`,
   `consts`).
-- **black_box** — reverse-engineering library (`consts` only).
 
 ## License
 
-GPL-3.0. See [LICENSE](LICENSE).
+GPL-3.0-or-later (GPLv3+). See [LICENSE](LICENSE).
