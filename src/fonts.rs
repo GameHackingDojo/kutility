@@ -10,6 +10,8 @@
 //!   handing each file to `pango_font_map_add_font_file`.
 
 use std::path::Path;
+#[cfg(target_os = "windows")]
+use gtk4 as gtk;
 
 /// Unpack `archive` (a zstd-compressed tar) into `dir`, unless `marker` already
 /// exists there.
